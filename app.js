@@ -4,7 +4,7 @@ const blank=()=>({read:[],answers:{},flags:[],pos:0,submitted:false});
 let state=blank();try{let s=JSON.parse(localStorage.getItem(key));if(s&&s.answers&&Array.isArray(s.read)&&Array.isArray(s.flags))state={...blank(),...s};}catch(e){}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}}
 const letters='ABCDE';
-const visual=(q)=>q.visual?`<figure><img src="assets/${q.visual==='pola'?'pola-soal':q.visual}.svg" alt="${q.visual==='peta'?'Peta ilustratif bernomor 1 sampai 9':'Tiga panel susunan titik permukiman'}"><figcaption>Ilustrasi untuk soal. ${q.visual==='peta'?'Peta fiktif, tidak untuk pengukuran nyata.':''}</figcaption></figure>`:'';
+const visual=(q)=>q.visual==='peta'?mapFig('peta-pola-ruang-madiun','Peta rencana pola ruang Kota Madiun dengan penanda nomor 1 sampai 9','Peta Rencana Pola Ruang Kota Madiun 2023–2043 — Rencana Kawasan Permukiman Kota Madiun 2024–2044, Pemerintah Kota Madiun.'):q.visual?`<figure><img src="assets/${q.visual==='pola'?'pola-soal':q.visual}.svg" alt="Tiga panel susunan titik permukiman"><figcaption>Ilustrasi untuk soal.</figcaption></figure>`:'';
 function answered(i){let q=questions[i],a=state.answers[i];return Array.isArray(a)&&(q.type==='T'?a.length===q.o.length&&q.o.every((_,j)=>typeof a[j]==='boolean'):a.length>0)}
 function right(i){let q=questions[i],a=state.answers[i];return answered(i)&&(q.type==='T'?q.a.every((v,j)=>a[j]===v):a.length===q.a.length&&q.a.every(v=>a.includes(v)))}
 function count(){return questions.filter((_,i)=>answered(i)).length}
